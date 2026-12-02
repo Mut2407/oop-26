@@ -1,6 +1,7 @@
 package models;
 
 import java.math.BigDecimal;
+import java.util.Scanner;
 
 public class DungCuTheThao extends SanPham {
     private String monTheThao;
@@ -22,6 +23,14 @@ public class DungCuTheThao extends SanPham {
         setMonTheThao(monTheThao);
         setVatLieu(vatLieu);
         setKhoiLuongKg(khoiLuongKg);
+    }
+
+    @Override
+    public void nhap(Scanner sc, String ma, LoaiSP loaiSP) {
+        super.nhap(sc, ma, loaiSP);
+        setMonTheThao(nhapChuoi(sc, "Mon the thao: "));
+        setVatLieu(nhapChuoi(sc, "Vat lieu: "));
+        setKhoiLuongKg(Double.parseDouble(nhapChuoi(sc, "Khoi luong (kg): ")));
     }
 
     public String getMonTheThao() {
@@ -72,11 +81,14 @@ public class DungCuTheThao extends SanPham {
                 + " | " + monTheThao + " | " + vatLieu + " | " + khoiLuongKg;
     }
 
-    private static void kiemTraChuoi(String giaTri) {
-        if (giaTri == null || giaTri.trim().isEmpty())
-            throw new IllegalArgumentException("Thong tin khong duoc rong.");
-        if (giaTri.contains("|") || giaTri.contains("\n") || giaTri.contains("\r"))
-            throw new IllegalArgumentException("Khong nhap dau | hoac xuong dong.");
+    @Override
+    public SanPham taoBanNhapMoi() {
+        return new DungCuTheThao();
+    }
+
+    @Override
+    public String toDongFile() {
+        return "DUNG_CU|" + duLieuChung() + "|" + monTheThao + "|" + vatLieu + "|" + khoiLuongKg;
     }
 
 }

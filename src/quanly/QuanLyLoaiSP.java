@@ -15,7 +15,6 @@ public class QuanLyLoaiSP extends QuanLyCuaHang {
             System.out.println("4. Xoa");
             System.out.println("5. Tim kiem");
             System.out.println("0. Quay lai");
-            System.out.print("Chon: ");
             chon = nhapSoNguyen("Chon: ", 0, 5);
             switch (chon) {
                 case 1 -> dsLoaiSP.xuat();
@@ -34,15 +33,19 @@ public class QuanLyLoaiSP extends QuanLyCuaHang {
         for (int i = 0; i < n; i++) {
             if (n > 1) System.out.println("\n-- Nhap phan tu thu " + (i + 1) + " --");
             String ma = nhapChuoi("Ma moi: ");
-            boolean ok = dsLoaiSP.them(new LoaiSP(ma, nhapChuoi("Ten loai: "), nhapChuoi("Mo ta: ")));
+            boolean ok = dsLoaiSP.them(nhapLoaiSP(ma));
             System.out.println(ok ? "Them thanh cong!" : "Them that bai (ma da ton tai).");
         }
     }
 
     private void suaLoaiSP() {
         String ma = nhapChuoi("Ma can sua: ");
-        boolean ok = dsLoaiSP.sua(ma, new LoaiSP(ma, nhapChuoi("Ten loai moi: "), nhapChuoi("Mo ta moi: ")));
+        boolean ok = dsLoaiSP.sua(ma, nhapLoaiSP(ma));
         System.out.println(ok ? "Sua thanh cong!" : "Khong tim thay ma can sua!");
+    }
+
+    private LoaiSP nhapLoaiSP(String ma) {
+        return new LoaiSP(ma, nhapChuoi("Ten loai: "), nhapChuoi("Mo ta: "));
     }
 
     private void xoaLoaiSP() {
@@ -59,18 +62,4 @@ public class QuanLyLoaiSP extends QuanLyCuaHang {
         System.out.println("Tim thay: " + kq.length);
     }
 
-    private String nhapChuoi(String loiNhac) {
-        System.out.print(loiNhac);
-        String giaTri = sc.nextLine().trim();
-        if (giaTri.isEmpty() || giaTri.contains("|") || giaTri.contains("\n") || giaTri.contains("\r"))
-            throw new IllegalArgumentException("Chuoi khong duoc rong, chua dau | hay xuong dong.");
-        return giaTri;
-    }
-
-    private int nhapSoNguyen(String loiNhac, int min, int max) {
-        int giaTri = Integer.parseInt(nhapChuoi(loiNhac));
-        if (giaTri < min || giaTri > max)
-            throw new IllegalArgumentException("Nhap so nguyen tu " + min + " den " + max + ".");
-        return giaTri;
-    }
 }

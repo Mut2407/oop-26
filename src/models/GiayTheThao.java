@@ -1,6 +1,7 @@
 package models;
 
 import java.math.BigDecimal;
+import java.util.Scanner;
 
 public class GiayTheThao extends SanPham {
     private double kichCoGiay;
@@ -24,6 +25,15 @@ public class GiayTheThao extends SanPham {
         setMauSac(mauSac);
         setChatLieu(chatLieu);
         setLoaiDeGiay(loaiDeGiay);
+    }
+
+    @Override
+    public void nhap(Scanner sc, String ma, LoaiSP loaiSP) {
+        super.nhap(sc, ma, loaiSP);
+        setKichCoGiay(Double.parseDouble(nhapChuoi(sc, "Co giay: ")));
+        setMauSac(nhapChuoi(sc, "Mau: "));
+        setChatLieu(nhapChuoi(sc, "Chat lieu: "));
+        setLoaiDeGiay(nhapChuoi(sc, "Loai de: "));
     }
 
     public double getKichCoGiay() {
@@ -84,11 +94,14 @@ public class GiayTheThao extends SanPham {
                 + " | " + kichCoGiay + " | " + mauSac + " | " + chatLieu + " | " + loaiDeGiay;
     }
 
-    private static void kiemTraChuoi(String giaTri) {
-        if (giaTri == null || giaTri.trim().isEmpty())
-            throw new IllegalArgumentException("Thong tin khong duoc rong.");
-        if (giaTri.contains("|") || giaTri.contains("\n") || giaTri.contains("\r"))
-            throw new IllegalArgumentException("Khong nhap dau | hoac xuong dong.");
+    @Override
+    public SanPham taoBanNhapMoi() {
+        return new GiayTheThao();
+    }
+
+    @Override
+    public String toDongFile() {
+        return "GIAY|" + duLieuChung() + "|" + kichCoGiay + "|" + mauSac + "|" + chatLieu + "|" + loaiDeGiay;
     }
 
 }
