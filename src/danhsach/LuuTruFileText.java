@@ -202,17 +202,7 @@ public class LuuTruFileText {
             bw.write("SAN_PHAM");
             bw.newLine();
             for (SanPham sp : q.getDanhSachSanPham().getTatCa()) {
-                if (sp instanceof GiayTheThao) {
-                    GiayTheThao g = (GiayTheThao) sp;
-                    bw.write("GIAY|" + g.getMaSanPham() + "|" + g.getTenSanPham() + "|" + g.getThuongHieu() + "|"
-                            + g.getGiaBan().toPlainString() + "|" + g.getSoLuongTon() + "|" + g.getLoaiSP().getMaLoaiSP() + "|"
-                            + g.getKichCoGiay() + "|" + g.getMauSac() + "|" + g.getChatLieu() + "|" + g.getLoaiDeGiay());
-                } else if (sp instanceof DungCuTheThao) {
-                    DungCuTheThao d = (DungCuTheThao) sp;
-                    bw.write("DUNG_CU|" + d.getMaSanPham() + "|" + d.getTenSanPham() + "|" + d.getThuongHieu() + "|"
-                            + d.getGiaBan().toPlainString() + "|" + d.getSoLuongTon() + "|" + d.getLoaiSP().getMaLoaiSP() + "|"
-                            + d.getMonTheThao() + "|" + d.getVatLieu() + "|" + d.getKhoiLuongKg());
-                }
+                bw.write(sp.toDongFile());
                 bw.newLine();
             }
         }

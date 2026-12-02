@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$BuildOnly, [string]$JavaHome = $env:JAVA_HOME, [switch]$InTerminal)
+param([switch]$BuildOnly, [string]$JavaHome, [switch]$InTerminal)
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
@@ -21,7 +21,7 @@ try {
     [IO.File]::WriteAllLines($sourceList, $paths, (New-Object Text.UTF8Encoding($false)))
 
     & $javac -encoding UTF-8 -d $classes "@$sourceList"
-    if ($LASTEXITCODE -ne 0) { throw 'Bien dich that bai. Hay kiem tra JDK/JAVA_HOME.' }
+    if ($LASTEXITCODE -ne 0) { throw "Bien dich that bai voi '$javac'. Xem loi javac o tren; hay dung JDK 17+ tren PATH hoac truyen -JavaHome." }
     Write-Host 'Build OK: out/console'
 
     if (-not $BuildOnly) {

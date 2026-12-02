@@ -18,7 +18,6 @@ public class QuanLyHoaDon extends QuanLyCuaHang {
             System.out.println("5. Tim kiem");
             System.out.println("6. Xem chi tiet hoa don");
             System.out.println("0. Quay lai");
-            System.out.print("Chon: ");
             chon = nhapSoNguyen("Chon: ", 0, 6);
             switch (chon) {
                 case 1 -> dsHoaDon.xuat();
@@ -188,29 +187,4 @@ public class QuanLyHoaDon extends QuanLyCuaHang {
         return x;
     }
 
-    private String nhapChuoi(String loiNhac) {
-        System.out.print(loiNhac);
-        String giaTri = sc.nextLine().trim();
-        if (giaTri.isEmpty() || giaTri.contains("|") || giaTri.contains("\n") || giaTri.contains("\r"))
-            throw new IllegalArgumentException("Chuoi khong duoc rong, chua dau | hay xuong dong.");
-        return giaTri;
-    }
-
-    private int nhapSoNguyen(String loiNhac, int min, int max) {
-        int giaTri = Integer.parseInt(nhapChuoi(loiNhac));
-        if (giaTri < min || giaTri > max)
-            throw new IllegalArgumentException("Nhap so nguyen tu " + min + " den " + max + ".");
-        return giaTri;
-    }
-
-    private BigDecimal nhapTien(String loiNhac) {
-        BigDecimal giaTri = new BigDecimal(nhapChuoi(loiNhac));
-        if (giaTri.signum() < 0)
-            throw new IllegalArgumentException("So tien phai >= 0.");
-        return giaTri;
-    }
-
-    private LocalDate nhapNgay(String loiNhac) {
-        return LocalDate.parse(nhapChuoi(loiNhac + " (yyyy-MM-dd): "));
-    }
 }

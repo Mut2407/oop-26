@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$JavaHome = $env:JAVA_HOME)
+param([string]$JavaHome)
 $ErrorActionPreference = 'Stop'
 $testBuild = Join-Path ([IO.Path]::GetTempPath()) ('oop26-tests-' + [guid]::NewGuid())
 Push-Location $PSScriptRoot

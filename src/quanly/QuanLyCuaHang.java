@@ -50,6 +50,32 @@ public class QuanLyCuaHang {
     public void menuChinh() {
     }
 
+    protected String nhapChuoi(String loiNhac) {
+        System.out.print(loiNhac);
+        String giaTri = sc.nextLine().trim();
+        if (giaTri.isEmpty() || giaTri.contains("|") || giaTri.contains("\n") || giaTri.contains("\r"))
+            throw new IllegalArgumentException("Chuoi khong duoc rong, chua dau | hay xuong dong.");
+        return giaTri;
+    }
+
+    protected int nhapSoNguyen(String loiNhac, int min, int max) {
+        int giaTri = Integer.parseInt(nhapChuoi(loiNhac));
+        if (giaTri < min || giaTri > max)
+            throw new IllegalArgumentException("Nhap so nguyen tu " + min + " den " + max + ".");
+        return giaTri;
+    }
+
+    protected BigDecimal nhapTien(String loiNhac) {
+        BigDecimal giaTri = new BigDecimal(nhapChuoi(loiNhac));
+        if (giaTri.signum() < 0)
+            throw new IllegalArgumentException("So tien phai >= 0.");
+        return giaTri;
+    }
+
+    protected LocalDate nhapNgay(String loiNhac) {
+        return LocalDate.parse(nhapChuoi(loiNhac + " (yyyy-MM-dd): "));
+    }
+
     // Getter
     public DanhSachSanPham getDanhSachSanPham() { return dsSanPham; }
     public DanhSachLoaiSP getDanhSachLoaiSP() { return dsLoaiSP; }

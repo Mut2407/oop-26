@@ -4,7 +4,6 @@ import models.DungCuTheThao;
 import models.GiayTheThao;
 import models.LoaiSP;
 import models.SanPham;
-import java.math.BigDecimal;
 
 public class QuanLySanPham extends QuanLyCuaHang {
 
@@ -19,7 +18,6 @@ public class QuanLySanPham extends QuanLyCuaHang {
             System.out.println("4. Xoa");
             System.out.println("5. Tim kiem");
             System.out.println("0. Quay lai");
-            System.out.print("Chon: ");
             chon = nhapSoNguyen("Chon: ", 0, 5);
             switch (chon) {
                 case 1 -> dsSanPham.xuat();
@@ -38,7 +36,9 @@ public class QuanLySanPham extends QuanLyCuaHang {
         for (int i = 0; i < n; i++) {
             if (n > 1) System.out.println("\n-- Nhap phan tu thu " + (i + 1) + " --");
             String ma = nhapChuoi("Ma moi: ");
-            boolean ok = dsSanPham.them(nhapSanPham(ma, null));
+            SanPham sp = nhapSanPham(ma, null);
+            boolean ok = dsSanPham.them(sp);
+            if (ok) dsLoaiSP.them(sp.getLoaiSP());
             System.out.println(ok ? "Them san pham thanh cong!" : "Them that bai (ma da ton tai hoac sai du lieu).");
         }
     }
@@ -77,7 +77,16 @@ public class QuanLySanPham extends QuanLyCuaHang {
         } else if (chon == 2) {
             kq = dsSanPham.timKiem(nhapTien("Gia tu: "), nhapTien("Gia den: "));
         } else {
-            kq = dsSanPham.locTheoLoaiSP(nhapChuoi("Ma loai SP: "));
+            LoaiSP[] cacLoai = dsLoaiSP.getTatCa();
+            if (cacLoai.length == 0) {
+                System.out.println("Chua co loai san pham.");
+                return;
+            }
+            for (int i = 0; i < cacLoai.length; i++) {
+                System.out.println((i + 1) + ". " + cacLoai[i].getTenLoaiSP());
+            }
+            int loai = nhapSoNguyen("Chon loai san pham: ", 1, cacLoai.length);
+            kq = dsSanPham.locTheoLoaiSP(cacLoai[loai - 1].getMaLoaiSP());
         }
         for (SanPham sp : kq) {
             System.out.println(sp.hienThiThongTin());
@@ -86,56 +95,29 @@ public class QuanLySanPham extends QuanLyCuaHang {
     }
 
     private SanPham nhapSanPham(String ma, SanPham cu) {
-        int loai = cu == null ? nhapSoNguyen("1. Giay  2. Dung cu: ", 1, 2) : (cu instanceof GiayTheThao ? 1 : 2);
-        LoaiSP loaiSP = chonLoaiSP();
         SanPham sp;
-        if (loai == 1) {
-            sp = new GiayTheThao(ma, nhapChuoi("Ten SP: "), nhapChuoi("Thuong hieu: "),
-                    nhapTien("Gia ban: "), loaiSP, nhapSoThuc("Co giay: "),
-                    nhapChuoi("Mau: "), nhapChuoi("Chat lieu: "), nhapChuoi("Loai de: "));
+        LoaiSP loaiSP;
+        if (cu == null) {
+            int loai = nhapSoNguyen("1. Giay the thao  2. Dung cu the thao: ", 1, 2);
+            sp = loai == 1 ? new GiayTheThao() : new DungCuTheThao();
+            loaiSP = layLoaiSP(loai);
         } else {
-            sp = new DungCuTheThao(ma, nhapChuoi("Ten SP: "), nhapChuoi("Thuong hieu: "),
-                    nhapTien("Gia ban: "), loaiSP, nhapChuoi("Mon the thao: "),
-                    nhapChuoi("Vat lieu: "), nhapSoThuc("Khoi luong (kg): "));
+            sp = cu.taoBanNhapMoi();
+            loaiSP = cu.getLoaiSP();
         }
+        sp.nhap(sc, ma, loaiSP);
         sp.capNhatTon(nhapSoNguyen("So luong ton kho: ", 0, Integer.MAX_VALUE));
         return sp;
     }
 
-    private LoaiSP chonLoaiSP() {
-        String ma = nhapChuoi("Ma LoaiSP: ");
+    private LoaiSP layLoaiSP(int loai) {
+        String ma = loai == 1 ? "GIAY" : "DC";
         LoaiSP x = dsLoaiSP.timTheoMa(ma);
-        if (x == null)
-            throw new IllegalArgumentException("Khong tim thay LoaiSP co ma: " + ma);
+        if (x == null) {
+            String ten = loai == 1 ? "Giay the thao" : "Dung cu the thao";
+            x = new LoaiSP(ma, ten, ten);
+        }
         return x;
     }
 
-    private String nhapChuoi(String loiNhac) {
-        System.out.print(loiNhac);
-        String giaTri = sc.nextLine().trim();
-        if (giaTri.isEmpty() || giaTri.contains("|") || giaTri.contains("\n") || giaTri.contains("\r"))
-            throw new IllegalArgumentException("Chuoi khong duoc rong, chua dau | hay xuong dong.");
-        return giaTri;
-    }
-
-    private int nhapSoNguyen(String loiNhac, int min, int max) {
-        int giaTri = Integer.parseInt(nhapChuoi(loiNhac));
-        if (giaTri < min || giaTri > max)
-            throw new IllegalArgumentException("Nhap so nguyen tu " + min + " den " + max + ".");
-        return giaTri;
-    }
-
-    private double nhapSoThuc(String loiNhac) {
-        double giaTri = Double.parseDouble(nhapChuoi(loiNhac));
-        if (!Double.isFinite(giaTri) || giaTri <= 0)
-            throw new IllegalArgumentException("Nhap so duong huu han.");
-        return giaTri;
-    }
-
-    private BigDecimal nhapTien(String loiNhac) {
-        BigDecimal giaTri = new BigDecimal(nhapChuoi(loiNhac));
-        if (giaTri.signum() < 0)
-            throw new IllegalArgumentException("So tien phai >= 0.");
-        return giaTri;
-    }
 }

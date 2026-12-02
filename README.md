@@ -6,7 +6,7 @@ Code dùng constructor không tham số/có tham số/sao chép, getter/setter, 
 
 ## Chạy chương trình.
 
-Khuyến nghị cài **JDK 17 hoặc mới hơn** và đặt `JAVA_HOME`. Code Java trong `src/` dùng cú pháp và API có từ Java 8; script dùng `javac` và `java` thông thường.
+Cài **JDK 17 hoặc mới hơn** và thêm thư mục `bin` của JDK vào `PATH`. Code dùng cú pháp `switch` với `case ... ->`, không tương thích JDK 11. Các script PowerShell mặc định dùng `javac` và `java` trên `PATH`; truyền `-JavaHome` để chọn JDK riêng, không phụ thuộc `JAVA_HOME` của máy.
 
 Windows, tại thư mục repository:
 

@@ -15,7 +15,6 @@ public class QuanLyNhanVien extends QuanLyCuaHang {
             System.out.println("4. Xoa");
             System.out.println("5. Tim kiem");
             System.out.println("0. Quay lai");
-            System.out.print("Chon: ");
             chon = nhapSoNguyen("Chon: ", 0, 5);
             switch (chon) {
                 case 1 -> dsNhanVien.xuat();
@@ -34,17 +33,19 @@ public class QuanLyNhanVien extends QuanLyCuaHang {
         for (int i = 0; i < n; i++) {
             if (n > 1) System.out.println("\n-- Nhap phan tu thu " + (i + 1) + " --");
             String ma = nhapChuoi("Ma moi: ");
-            boolean ok = dsNhanVien.them(new NhanVien(ma, nhapChuoi("Ho ten: "),
-                    nhapChuoi("SDT: "), nhapChuoi("Ca lam viec: ")));
+            boolean ok = dsNhanVien.them(nhapNhanVien(ma));
             System.out.println(ok ? "Them thanh cong!" : "Them that bai (ma da ton tai).");
         }
     }
 
     private void suaNhanVien() {
         String ma = nhapChuoi("Ma can sua: ");
-        boolean ok = dsNhanVien.sua(ma, new NhanVien(ma, nhapChuoi("Ho ten moi: "),
-                nhapChuoi("SDT moi: "), nhapChuoi("Ca lam viec moi: ")));
+        boolean ok = dsNhanVien.sua(ma, nhapNhanVien(ma));
         System.out.println(ok ? "Sua thanh cong!" : "Khong tim thay ma can sua!");
+    }
+
+    private NhanVien nhapNhanVien(String ma) {
+        return new NhanVien(ma, nhapChuoi("Ho ten: "), nhapChuoi("SDT: "), nhapChuoi("Ca lam viec: "));
     }
 
     private void xoaNhanVien() {
@@ -61,18 +62,4 @@ public class QuanLyNhanVien extends QuanLyCuaHang {
         System.out.println("Tim thay: " + kq.length);
     }
 
-    private String nhapChuoi(String loiNhac) {
-        System.out.print(loiNhac);
-        String giaTri = sc.nextLine().trim();
-        if (giaTri.isEmpty() || giaTri.contains("|") || giaTri.contains("\n") || giaTri.contains("\r"))
-            throw new IllegalArgumentException("Chuoi khong duoc rong, chua dau | hay xuong dong.");
-        return giaTri;
-    }
-
-    private int nhapSoNguyen(String loiNhac, int min, int max) {
-        int giaTri = Integer.parseInt(nhapChuoi(loiNhac));
-        if (giaTri < min || giaTri > max)
-            throw new IllegalArgumentException("Nhap so nguyen tu " + min + " den " + max + ".");
-        return giaTri;
-    }
 }

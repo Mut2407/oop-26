@@ -1,6 +1,7 @@
 package models;
 
 import java.math.BigDecimal;
+import java.util.Scanner;
 
 public abstract class SanPham {
     private String maSanPham;
@@ -26,6 +27,22 @@ public abstract class SanPham {
         setThuongHieu(thuongHieu);
         setGiaBan(giaBan);
         setLoaiSP(loaiSP);
+    }
+
+    public void nhap(Scanner sc, String ma, LoaiSP loaiSP) {
+        kiemTraChuoi(ma);
+        maSanPham = ma.trim();
+        setLoaiSP(loaiSP);
+        setTenSanPham(nhapChuoi(sc, "Ten SP: "));
+        setThuongHieu(nhapChuoi(sc, "Thuong hieu: "));
+        setGiaBan(new BigDecimal(nhapChuoi(sc, "Gia ban: ")));
+    }
+
+    protected static String nhapChuoi(Scanner sc, String loiNhac) {
+        System.out.print(loiNhac);
+        String giaTri = sc.nextLine().trim();
+        kiemTraChuoi(giaTri);
+        return giaTri;
     }
 
     public String getMaSanPham() {
@@ -100,7 +117,16 @@ public abstract class SanPham {
 
     public abstract String hienThiThongTin();
 
-    private static void kiemTraChuoi(String giaTri) {
+    public abstract SanPham taoBanNhapMoi();
+
+    public abstract String toDongFile();
+
+    protected String duLieuChung() {
+        return maSanPham + "|" + tenSanPham + "|" + thuongHieu + "|"
+                + giaBan.toPlainString() + "|" + soLuongTon + "|" + loaiSP.getMaLoaiSP();
+    }
+
+    protected static void kiemTraChuoi(String giaTri) {
         if (giaTri == null || giaTri.trim().isEmpty())
             throw new IllegalArgumentException("Thong tin khong duoc rong.");
         if (giaTri.contains("|") || giaTri.contains("\n") || giaTri.contains("\r"))
